@@ -1,0 +1,38 @@
+classDiagram
+    class Empresa {
+        +List~Veiculo~ Veiculos
+        +List~Garagem~ Garagens
+        +List~Viagem~ Viagens
+        +bool JornadaAtiva
+        +CadastrarVeiculo(id, lotacao) bool
+        +CadastrarGaragem(id, nome) bool
+        +BuscarGaragem(id) Garagem
+        +IniciarJornada() bool
+        +EncerrarJornada() List~string~
+        +LiberarViagem(origem, destino) Viagem
+        +ViagensEntre(origem, destino) List~Viagem~
+    }
+    class Veiculo {
+        +int Id
+        +int Lotacao
+    }
+    class Garagem {
+        +int Id
+        +string Nome
+        +Stack~Veiculo~ Veiculos
+        +int PotencialTransporte
+    }
+    class Viagem {
+        +Garagem Origem
+        +Garagem Destino
+        +Veiculo Veiculo
+        +int Passageiros
+        +DateTime Saida
+    }
+    Empresa "1" o-- "*" Veiculo
+    Empresa "1" o-- "*" Garagem
+    Empresa "1" *-- "*" Viagem
+    Garagem "0..1" o-- "*" Veiculo : pilha
+    Viagem "*" --> "1" Veiculo
+    Viagem "*" --> "1" Garagem : origem
+    Viagem "*" --> "1" Garagem : destino
